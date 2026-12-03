@@ -15,6 +15,7 @@ import com.limelight.binding.input.driver.UsbDriverService;
 import com.limelight.binding.input.evdev.EvdevListener;
 import com.limelight.binding.input.touch.TouchContext;
 import com.limelight.binding.input.virtual_controller.VirtualController;
+import com.limelight.binding.input.virtual_controller.VirtualControllerConfigurationLoader;
 import com.limelight.binding.input.virtual_keyboard.VirtualKeyManager;
 import com.limelight.binding.video.CrashListener;
 import com.limelight.binding.video.MediaCodecDecoderRenderer;
@@ -2977,6 +2978,25 @@ public class Game extends Activity implements SurfaceHolder.Callback,
                 virtualController.show();
             }
             isVirtualControllerVisible = !isVirtualControllerVisible; // Toggle the state
+        }
+    }
+
+    public void toggleSteeringWheel() {
+        boolean enabled = !VirtualControllerConfigurationLoader.wheelEnabled(this);
+        VirtualControllerConfigurationLoader.setWheelEnabled(this, enabled);
+        if (virtualController != null) {
+            virtualController.refreshLayout();
+            if (!isVirtualControllerVisible) virtualController.hide();
+        }
+        android.widget.Toast.makeText(this, enabled ? "Steering wheel enabled" : "Left stick enabled",
+                android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    public void releaseOnScreenInput() {
+        if (virtualController != null) {
+            virtualController.releaseAllInputs();
+            android.widget.Toast.makeText(this, R.string.osc_input_released,
+                    android.widget.Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -200,6 +200,8 @@ public class GameMenu implements CustomSpecialKeyDataChangeListener {
         List<MenuOption> configOptions = new ArrayList<>();
         configOptions.add(new MenuOption(getString(R.string.game_menu_toggle_performance_overlay), game::togglePerformanceOverlay));
         configOptions.add(new MenuOption(getString(R.string.game_menu_toggle_virtual_controller), game::toggleVirtualController));
+        configOptions.add(new MenuOption(getString(R.string.game_menu_steering_wheel), game::toggleSteeringWheel));
+        configOptions.add(new MenuOption(getString(R.string.game_menu_release_osc_input), game::releaseOnScreenInput));
         configOptions.add(new MenuOption(getString(R.string.game_menu_toggle_virtual_keys), game::toggleVirtualKeys));
         configOptions.add(new MenuOption(
                 getString(R.string.game_menu_toggle_floating_button),

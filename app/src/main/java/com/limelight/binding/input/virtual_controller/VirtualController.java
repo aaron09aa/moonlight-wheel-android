@@ -156,6 +156,7 @@ public class VirtualController {
     }
 
     public void hide() {
+        releaseAllInputs();
         for (VirtualControllerElement element : elements) {
             element.setVisibility(View.INVISIBLE);
         }
@@ -172,12 +173,30 @@ public class VirtualController {
     }
 
     public void removeElements() {
+        releaseAllInputs();
         for (VirtualControllerElement element : elements) {
             frame_layout.removeView(element);
         }
         elements.clear();
+    }
 
-        frame_layout.removeView(buttonConfigure);
+    /** Release any on-screen input before hiding or rebuilding the layout. */
+    public void releaseAllInputs() {
+        boolean hadInput = inputContext.inputMap != 0 || inputContext.leftTrigger != 0 ||
+                inputContext.rightTrigger != 0 || inputContext.leftStickX != 0 ||
+                inputContext.leftStickY != 0 || inputContext.rightStickX != 0 ||
+                inputContext.rightStickY != 0;
+        inputContext.inputMap = 0;
+        inputContext.leftTrigger = 0;
+        inputContext.rightTrigger = 0;
+        inputContext.leftStickX = 0;
+        inputContext.leftStickY = 0;
+        inputContext.rightStickX = 0;
+        inputContext.rightStickY = 0;
+        for (VirtualControllerElement element : elements) {
+            if (element instanceof SteeringWheel) ((SteeringWheel) element).reset();
+        }
+        if (hadInput || !elements.isEmpty()) sendControllerInputContext();
     }
 
     public void setOpacity(int opacity) {

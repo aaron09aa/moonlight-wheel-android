@@ -65,6 +65,7 @@ public class OscEditorSession implements VirtualControllerElement.OnElementTapLi
         }
         attached = true;
 
+        virtualController.releaseAllInputs();
         virtualController.setControllerMode(VirtualController.ControllerMode.MoveButtons);
         virtualController.setOnElementTapListener(this);
         previousKeysVisible = virtualKeyManager.isVisible();
@@ -250,6 +251,7 @@ public class OscEditorSession implements VirtualControllerElement.OnElementTapLi
         final boolean renameable = VirtualControllerConfigurationLoader.isRenameable(element);
 
         List<String> options = new ArrayList<>();
+        options.add(activity.getString(R.string.osc_edit_resize));
         if (renameable) {
             options.add(activity.getString(R.string.osc_edit_rename));
         }
@@ -258,13 +260,64 @@ public class OscEditorSession implements VirtualControllerElement.OnElementTapLi
         new AlertDialog.Builder(activity)
                 .setTitle(name)
                 .setItems(options.toArray(new CharSequence[0]), (dialog, which) -> {
-                    if (renameable && which == 0) {
+                    if (which == 0) {
+                        showGamepadResizeDialog(element);
+                    } else if (renameable && which == 1) {
                         showGamepadRenameDialog((DigitalButton) element);
                     } else {
                         deleteGamepadElement(element);
                     }
                 })
                 .setNeutralButton(R.string.button_cancel, null)
+                .show();
+    }
+
+    private void showGamepadResizeDialog(final VirtualControllerElement element) {
+        final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) element.getLayoutParams();
+        final int originalWidth = params.width;
+        final int originalHeight = params.height;
+        final int minPixels = Math.round(24 * activity.getResources().getDisplayMetrics().density);
+        final TextView preview = new TextView(activity);
+        preview.setText(activity.getString(R.string.osc_edit_resize_percent, 100));
+
+        final SeekBar seekBar = new SeekBar(activity);
+        seekBar.setMax(250); // 50% to 300% of the current size
+        seekBar.setProgress(50);
+        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                int percent = 50 + progress;
+                preview.setText(activity.getString(R.string.osc_edit_resize_percent, percent));
+                params.width = Math.max(minPixels, Math.round(originalWidth * percent / 100f));
+                params.height = Math.max(minPixels, Math.round(originalHeight * percent / 100f));
+                element.requestLayout();
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) { }
+            @Override public void onStopTrackingTouch(SeekBar bar) { }
+        });
+
+        LinearLayout container = new LinearLayout(activity);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = Math.round(20 * activity.getResources().getDisplayMetrics().density);
+        container.setPadding(pad, pad / 2, pad, 0);
+        container.addView(preview);
+        container.addView(seekBar);
+
+        final boolean[] saved = { false };
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.osc_edit_resize_title)
+                .setView(container)
+                .setPositiveButton(R.string.button_done, (dialog, which) -> {
+                    saved[0] = true;
+                    virtualController.saveProfile();
+                })
+                .setNegativeButton(R.string.button_cancel, null)
+                .setOnDismissListener(dialog -> {
+                    if (!saved[0]) {
+                        params.width = originalWidth;
+                        params.height = originalHeight;
+                        element.requestLayout();
+                    }
+                })
                 .show();
     }
 

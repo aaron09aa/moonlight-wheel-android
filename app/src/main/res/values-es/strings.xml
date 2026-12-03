@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="game_menu_steering_wheel">Volante: activar/desactivar</string>
+    <string name="game_menu_release_osc_input">Soltar controles en pantalla</string>
+    <string name="osc_input_released">Controles en pantalla liberados</string>
+    <string name="osc_edit_resize_percent">Tamaño: %1$d%%</string>
+    <string name="osc_edit_resize">Cambiar tamaño</string>
+    <string name="osc_edit_resize_title">Cambiar tamaño</string>
+    <string name="osc_element_name_wheel">Volante</string>
+    <string name="osc_editor_opened_toast">Toca un control para cambiar su tamaño; pulsa Listo para guardar</string>
     <!-- PC view menu entries -->
     <string name="pcview_menu_app_list">Ver lista de juegos</string>
     <string name="pcview_menu_pair_pc">Emparejar con PC</string>

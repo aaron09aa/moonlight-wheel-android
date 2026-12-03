@@ -1,48 +1,44 @@
-# Moonlight Android
+# Moonlight Wheel â€” ATS v2
 
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/232a8tadrrn8jv0k/branch/master?svg=true)](https://ci.appveyor.com/project/cgutman/moonlight-android/branch/master)
-[![Translation Status](https://hosted.weblate.org/widgets/moonlight/-/moonlight-android/svg-badge.svg)](https://hosted.weblate.org/projects/moonlight/moonlight-android/)
+ModificaciÃ³n experimental de Moonlight Android por **Aaron Alvarado**: un volante tÃ¡ctil controla la direcciÃ³n del juego mediante el eje horizontal del joystick izquierdo; el joystick derecho sigue disponible para la cÃ¡mara.
 
-[Moonlight for Android](https://moonlight-stream.org) is an open source client for NVIDIA GameStream and [Sunshine](https://github.com/LizardByte/Sunshine).
+**[APK de prueba y cÃ³digo de esta entrega](https://github.com/aaron09aa/moonlight-wheel-android/releases).** Requiere Android 5+. No es una versiÃ³n oficial de Moonlight ni un controlador para Logitech G27.
 
-Moonlight for Android will allow you to stream your full collection of games from your Windows PC to your Android device,
-whether in your own home or over the internet.
+## Cambios de Wheel
 
-Moonlight also has a [PC client](https://github.com/moonlight-stream/moonlight-qt) and [iOS/tvOS client](https://github.com/moonlight-stream/moonlight-ios).
+- Volante tÃ¡ctil con giro continuo y retorno al centro al soltar.
+- IntegraciÃ³n con los controles en pantalla y su editor; conserva joystick derecho y gatillos.
+- La v2 ajusta el overlay y libera el eje vertical y entradas antiguas al cambiar de disposiciÃ³n para atender el desplazamiento reportado en ATS.
+- AplicaciÃ³n de prueba separada: `com.limelight.wheel.debug`, etiqueta **Moonlight Wheel**.
 
-You can follow development on our [Discord server](https://moonlight-stream.org/discord) and help translate Moonlight into your language on [Weblate](https://hosted.weblate.org/projects/moonlight/moonlight-android/).
+El volante emite entrada de mando, no un dispositivo de volante fÃ­sico ni force feedback. Asigna la direcciÃ³n al eje X izquierdo en el juego. Conecta primero el cliente con un host compatible como Sunshine, activa los controles en pantalla y habilita el volante desde sus opciones de control. El resultado depende del mapeo y la sensibilidad del juego.
 
-## Update
-This fork enable Absolute Touch (Tablet Mode) functionality and added Game Menu upon pressing Back button and added custom resolution option.
+## Base y atribuciÃ³n
 
-All of the added code is not mine, i've simply just copy it from the pull request and compile it myself.
-- Added Game Back Menu , https://github.com/moonlight-stream/moonlight-android/pull/1171
-- Added Toggling Performance Overlay , https://github.com/moonlight-stream/moonlight-android/pull/1219
-- Added Option for creating custom resolutions , https://github.com/moonlight-stream/moonlight-android/pull/1349
-- Added Toggling Trackpad Mode
-- Added Toggling Virtual Controller
+Base exacta: [`MuhamadRifkii/moonlight-android@4f294ea`](https://github.com/MuhamadRifkii/moonlight-android/commit/4f294ea86750112cf7b9530428669d4faa1caecf). Se conserva el historial, [README de la base y sus autores](README.upstream.md), [licencia GPLv3](LICENSE.txt) y los submÃ³dulos originales.
 
-This fork is intended to use upon next version of moonlight is having Absolute Touch functionality added to the master branch. (Please don't complain to me
-if something is not working as intended!).
+Las opciones de menÃº de juego, toque absoluto, resoluciones personalizadas, editor y alternancia de controles provienen del fork y de las contribuciones que este acredita. La aportaciÃ³n de esta entrega es la integraciÃ³n del volante y sus ajustes. [WHEEL_SOURCE_MANIFEST.json](WHEEL_SOURCE_MANIFEST.json) identifica los archivos modificados frente a esa base.
 
-## Downloads
-* [Google Play Store](https://play.google.com/store/apps/details?id=com.limelight)
-* [Amazon App Store](https://www.amazon.com/gp/product/B00JK4MFN2)
-* [F-Droid](https://f-droid.org/packages/com.limelight)
-* [APK](https://github.com/moonlight-stream/moonlight-android/releases)
+## Compilar
 
-## Building
-* Install Android Studio and the Android NDK
-* Run ‘git submodule update --init --recursive’ from within moonlight-android/
-* In moonlight-android/, create a file called ‘local.properties’. Add an ‘ndk.dir=’ property to the local.properties file and set it equal to your NDK directory.
-* Build the APK using Android Studio or gradle
+JDK 17, SDK Android 34, NDK `28.0.13004108` y Gradle 8.13 mediante wrapper. Define `ANDROID_HOME` para tu SDK; no copies configuraciones ni claves de otro equipo.
 
-## Authors
+```sh
+git clone --recurse-submodules https://github.com/aaron09aa/moonlight-wheel-android.git
+cd moonlight-wheel-android
+bash gradlew assembleNonRootDebug assembleNonRootDebugAndroidTest
+```
 
-* [Cameron Gutman](https://github.com/cgutman)
-* [Diego Waxemberg](https://github.com/dwaxemberg)
-* [Aaron Neyer](https://github.com/Aaronneyer)
-* [Andrew Hennessy](https://github.com/yetanothername)
+En Windows usa `.\gradlew.bat` en lugar de `bash gradlew`. El APK queda en `app/build/outputs/apk/nonRoot/debug/`. La versiÃ³n Android heredada es **12.1 / 314**; **ATS v2** identifica esta modificaciÃ³n, no la versiÃ³n oficial de Moonlight.
 
-Moonlight is the work of students at [Case Western](http://case.edu) and was
-started as a project at [MHacks](http://mhacks.org).
+En un emulador de desarrollo, instala el APK y su APK de pruebas y ejecuta:
+
+```text
+adb shell am instrument -w com.limelight.wheel.debug.test/com.limelight.SteeringWheelInstrumentation
+```
+
+El análisis estático se ejecuta aparte con `bash gradlew lintNonRootDebug`; actualmente tiene errores heredados documentados en [VALIDATION.md](VALIDATION.md).
+
+## Estado
+
+El ZIP de fuentes ATS v2 entregado coincide en sus 586 archivos con la carpeta de trabajo usada para publicar. Consulta [VALIDATION.md](VALIDATION.md) para resultados y lÃ­mites de las comprobaciones. El APK es una compilaciÃ³n de depuraciÃ³n; las claves de firma no se distribuyen. No se garantiza actualizar APK firmados por otra persona.

@@ -42,3 +42,56 @@ app/.externalNativeBuild/
 
 # NDK stuff
 .cxx/
+
+# Local configuration, credentials, signing keys and generated artifacts
+.idea/
+.vscode/
+.gradle/
+**/build/
+.cxx/
+.externalNativeBuild/
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+*.log
+*.pid
+*.stop
+__pycache__/
+*.pyc
+windows/runtime/
+
+
+# Local configuration, credentials, signing keys and generated artifacts
+.idea/
+.vscode/
+.gradle/
+**/build/
+.cxx/
+.externalNativeBuild/
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+*.log
+*.pid
+*.stop
+__pycache__/
+*.pyc
+windows/runtime/

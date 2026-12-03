@@ -21,6 +21,24 @@ import java.util.List;
 
 public class VirtualControllerConfigurationLoader {
     public static final String OSC_PREFERENCE = "OSC";
+    private static final String WHEEL_ENABLED = "WHEEL_ENABLED";
+
+    public static boolean wheelEnabled(Context context) {
+        return context.getSharedPreferences(OSC_PREFERENCE, Activity.MODE_PRIVATE)
+                .getBoolean(WHEEL_ENABLED, false);
+    }
+
+    public static void setWheelEnabled(Context context, boolean enabled) {
+        context.getSharedPreferences(OSC_PREFERENCE, Activity.MODE_PRIVATE)
+                .edit().putBoolean(WHEEL_ENABLED, enabled).apply();
+    }
+
+    private static String profileKey(Context context, int eid) {
+        return eid + (wheelEnabled(context) &&
+                (eid == VirtualControllerElement.EID_LS || eid == VirtualControllerElement.EID_DPAD) ?
+                "_WHEEL" : "");
+    }
+
 
     private static int getPercent(
             int percent,
@@ -152,6 +170,9 @@ public class VirtualControllerConfigurationLoader {
             final VirtualController controller,
             final Context context,
             final PreferenceConfiguration config) {
+        if (wheelEnabled(context)) {
+            return new SteeringWheel(controller, context);
+        }
         if (config.enableFreeAnalogStick) {
             return new LeftAnalogStickFree(controller, context);
         }
@@ -229,7 +250,8 @@ public class VirtualControllerConfigurationLoader {
             case VirtualControllerElement.EID_START:
                 return context.getString(R.string.osc_element_name_start);
             case VirtualControllerElement.EID_LS:
-                return context.getString(R.string.osc_element_name_ls);
+                return context.getString(wheelEnabled(context) ?
+                        R.string.osc_element_name_wheel : R.string.osc_element_name_ls);
             case VirtualControllerElement.EID_RS:
                 return context.getString(R.string.osc_element_name_rs);
             case VirtualControllerElement.EID_LSB:
@@ -337,6 +359,10 @@ public class VirtualControllerConfigurationLoader {
 
         switch (eid) {
             case VirtualControllerElement.EID_DPAD:
+                if (wheelEnabled(context)) {
+                    return new int[]{screenScale(4, height), screenScale(24, height),
+                            screenScale(18, height), screenScale(18, height)};
+                }
                 return new int[]{
                         screenScale(DPAD_BASE_X, height),
                         screenScale(DPAD_BASE_Y, height),
@@ -414,6 +440,10 @@ public class VirtualControllerConfigurationLoader {
                         screenScale(START_BACK_HEIGHT, height)
                 };
             case VirtualControllerElement.EID_LS:
+                if (wheelEnabled(context)) {
+                    return new int[]{screenScale(24, height), screenScale(36, height),
+                            screenScale(30, height), screenScale(30, height)};
+                }
                 return new int[]{
                         screenScale(ANALOG_L_BASE_X, height),
                         screenScale(ANALOG_L_BASE_Y, height),
@@ -521,7 +551,7 @@ public class VirtualControllerConfigurationLoader {
         SharedPreferences.Editor prefEditor =
                 context.getSharedPreferences(OSC_PREFERENCE, Activity.MODE_PRIVATE).edit();
         try {
-            prefEditor.putString("" + eid, new JSONObject().put("DELETED", true).toString());
+            prefEditor.putString(profileKey(context, eid), new JSONObject().put("DELETED", true).toString());
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -532,7 +562,7 @@ public class VirtualControllerConfigurationLoader {
         SharedPreferences.Editor prefEditor = context.getSharedPreferences(OSC_PREFERENCE, Activity.MODE_PRIVATE).edit();
 
         for (VirtualControllerElement element : controller.getElements()) {
-            String prefKey = ""+element.elementId;
+            String prefKey = profileKey(context, element.elementId);
             try {
                 prefEditor.putString(prefKey, element.getConfiguration().toString());
             } catch (JSONException e) {
@@ -549,7 +579,7 @@ public class VirtualControllerConfigurationLoader {
         List<VirtualControllerElement> removedElements = new ArrayList<>();
 
         for (VirtualControllerElement element : controller.getElements()) {
-            String prefKey = ""+element.elementId;
+            String prefKey = profileKey(context, element.elementId);
 
             String jsonConfig = pref.getString(prefKey, null);
             if (jsonConfig != null) {

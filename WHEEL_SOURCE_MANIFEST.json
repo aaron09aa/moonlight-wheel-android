@@ -1,0 +1,46 @@
+{
+  "base": "4f294ea86750112cf7b9530428669d4faa1caecf",
+  "upstream": "https://github.com/MuhamadRifkii/moonlight-android.git",
+  "files": [
+    {
+      "path": "app/build.gradle",
+      "sha256": "7e3af18b2cf3da5477277973f8e541770bbfa6ad271a33c7dc4d2ddfe82db156"
+    },
+    {
+      "path": "app/src/androidTest/java/com/limelight/SteeringWheelInstrumentation.java",
+      "sha256": "f36970d24994a78a7e284600539e2af1545ba15aa1af58aad884b9b9bfd103df"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/Game.java",
+      "sha256": "d5ceb6027aa5e53eea6ee8b1b6d0e01d3973bee39699ec1e4fa7db054c22820d"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/GameMenu.java",
+      "sha256": "83eb1eb949d3d18c6b7f44b4aebf2135a8b9c99f45d3a77b009fd0bc107beabc"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/binding/input/OscEditorSession.java",
+      "sha256": "0ffe2de23d4c26f08d8e802466a6e96ef40c47d3678ef1f81403a62b305b9d2b"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/binding/input/virtual_controller/SteeringWheel.java",
+      "sha256": "d0122faffeece7e3b985b42be2dd6e70aad69b8bcc0af61fd83ab98bdae7a28d"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/binding/input/virtual_controller/VirtualController.java",
+      "sha256": "1f6c5aca0a680ce2aaf640e504ee2296820cbac000dc1452b5fd6caf6a00369d"
+    },
+    {
+      "path": "app/src/main/java/com/limelight/binding/input/virtual_controller/VirtualControllerConfigurationLoader.java",
+      "sha256": "987834c5a2bf93d3e114e01b292eb5d5541284495984e66c15e5506586a21692"
+    },
+    {
+      "path": "app/src/main/res/values-es/strings.xml",
+      "sha256": "f23fe4b89942a68b552a4d052b70a55ed9b4b7c26de2205225130c40875f67cf"
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "sha256": "249b2871f91114b44b71b9a28ce6face4a77b08b96790b333ebb357e029d3f3a"
+    }
+  ]
+}

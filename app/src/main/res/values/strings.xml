@@ -155,6 +155,9 @@
     <string name="game_menu_send_keys_win_g">Open Xbox Game Bar (WIN + G)</string>
     <string name="game_menu_send_move_window">Move Window to Next Monitor</string>
     <string name="game_menu_configure_osc">Configure On-Screen Controls</string>
+    <string name="game_menu_steering_wheel">Steering wheel: on/off</string>
+    <string name="game_menu_release_osc_input">Release on-screen inputs</string>
+    <string name="osc_input_released">On-screen inputs released</string>
     <string name="drag_handle">Reorder</string>
 
     <!-- On-screen controls editor -->
@@ -180,11 +183,13 @@
     <string name="osc_edit_opacity_title">Opacity</string>
     <string name="osc_edit_opacity_preview">%1$d%%</string>
     <string name="osc_edit_resize_title">Resize</string>
+    <string name="osc_edit_resize_percent">Size: %1$d%%</string>
     <string name="osc_edit_resize_preview">%1$d px</string>
     <string name="osc_element_name_dpad">D-Pad</string>
     <string name="osc_element_name_back">Back</string>
     <string name="osc_element_name_start">Start</string>
     <string name="osc_element_name_ls">Left Stick</string>
+    <string name="osc_element_name_wheel">Steering Wheel</string>
     <string name="osc_element_name_rs">Right Stick</string>
 
     <!-- Add computer manually activity -->
